@@ -44,7 +44,7 @@
     if (S.muted) return;
     try {
       ac = ac || new (window.AudioContext || window.webkitAudioContext)();
-      const seq = { ok: [[660, .08], [880, .12]], bad: [[220, .16]], win: [[523, .1], [659, .1], [784, .1], [1047, .2]], tick: [[1200, .03]], open: [[440, .06], [554, .08]] }[kind] || [[440, .1]];
+      const seq = { ok: [[660, .07], [880, .1], [1175, .14]], bad: [[220, .18]], win: [[523, .1], [659, .1], [784, .1], [1047, .22]], tick: [[1200, .03], [1500, .03]], open: [[440, .06], [554, .08], [659, .1]], land: [[392, .09], [523, .09], [659, .14]], unlock: [[330, .1], [440, .12]] }[kind] || [[440, .1]];
       let t = ac.currentTime;
       seq.forEach(([f, d]) => {
         const o = ac.createOscillator(), g = ac.createGain();
@@ -705,6 +705,7 @@
   /* ---------- الواجهة البرمجية للعالم ---------- */
   window.APP = {
     content: C, state: () => S, unlocked: unlockMap, done: () => Object.keys(S.quick),
+    sound: tone,
     onNear, activate, openLesson, startQuiz, showMap, toast,
     onDistrict: (cid) => { /* يُستدعى عند دخول حي */ if (cid && cid !== curChapter && modal.hidden) { const c = chapters.find(x => x.id === cid); if (c) toast('دخلت ' + c.title + (isUnlocked(chapters.indexOf(c)) ? '' : ' (مغلق)')); } },
     modalOpen: () => !modal.hidden || !$('#start').hidden,
